@@ -1,0 +1,69 @@
+.privacy{overflow-wrap:anywhere}
+.privacy .compare h2{margin:0}
+.privacy .compare summary{color:#007869;font-weight:600;cursor:pointer;margin-bottom:8px}
+.privacy .compare .probe{padding:15px 0;font-size:14px;border-bottom:1px solid #dfebe8}
+.privacy .compare .probe .two{gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.privacy .compare .probe p{margin-top:8px;font-size:12px}
+.privacy .compare .response{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;font-size:13px;color:#455e61}
+.privacy .compare .response b{background:#edf1f4;padding:3px 7px;border-radius:6px;white-space:nowrap}
+.privacy .compare .response.revealed b{background:#d9f4e8;color:#00795e}
+.privacy .compare .response.waiting b{background:#ffefd3;color:#894d03}
+.privacy .settings .tabs{flex-wrap:wrap;gap:5px}.privacy .settings .tabs button{padding:9px 11px}
+.privacy .compare label textarea{width:100%;resize:vertical}
+
+.privacy .compose .row,.privacy .quick{gap:6px}
+.privacy .compose .row button,.privacy .quick button{padding:6px 10px;font-size:13px}
+.privacy .draft{max-height:215px;overflow:auto}
+.privacy .draft,.privacy .decision{background:#fff7e6;border:1px solid #f5dfb5;border-radius:14px;padding:13px 16px;margin:14px 0}
+.privacy .draft .row,.privacy .decision .row{margin-top:9px;gap:8px}
+.privacy .decision{margin:14px 0}
+.privacy .diff{max-height:100px;overflow:auto;font-size:14px;margin:6px 0}
+.privacy .diff strong{color:var(--accent)}
+.privacy .settings{padding:18px 20px;max-width:1100px;margin:auto}
+.privacy .tabs{display:flex;gap:4px;background:#eef4f2;padding:4px;border-radius:12px;position:sticky;top:0;z-index:1}
+.privacy .tabs button{flex:1;white-space:nowrap;padding:8px 5px}
+.privacy .tabs button:not(.on){color:#456365;background:transparent}
+.privacy .permline{display:flex;align-items:center;width:100%;background:white;gap:8px;padding:11px 4px;border-bottom:1px solid #e4ede8;border-radius:0;text-align:left;color:var(--ink)}
+.privacy .permline>span:first-child{flex:1}
+.privacy .permline small{display:block;color:#647b7c;font-size:12px;letter-spacing:0;font-weight:400}
+.privacy .permline strong{border-radius:7px;padding:3px 8px;font-size:12px;white-space:nowrap}
+.privacy .off{color:#5d6d76;background:#edf1f3}.privacy .ask{background:#fff0d7;color:#945515}.privacy .share{background:#dff7e9;color:#08735d}
+.privacy .optiongrid{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+.privacy .settings h3{margin-bottom:4px}
+.privacy .empty{text-align:center;padding:50px 12px}
+.privacy dialog{border:0;width:min(480px,94vw);border-radius:20px;margin:auto;padding:24px;color:var(--ink);box-shadow:0 15px 70px #1d504832}
+.privacy dialog::backdrop{background:#122f37a6}
+.privacy .peergrid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.privacy .peergrid button{padding:8px 3px}
+.privacy .save12{margin-bottom:12px;background:#def4e7;color:#0c6049;padding:9px 15px;border-radius:12px}
+.privacy .planned12{color:#934708;font-weight:600}
+.privacy .shield-jump{width:100%;margin-top:14px}
+.privacy .shield12{padding-top:16px}
+.privacy .shield12 h3{padding-top:17px;margin-top:16px;border-top:1px solid #dce7e2}
+.privacy .shield12 button{font-size:13px;padding:8px 12px}
+.privacy .shield12 .row{gap:7px}
+.privacy .shield12 .box{margin-bottom:14px}
+.privacy .shield12 .box .row{margin-top:9px}
+.privacy .shield12 input{width:150px}
+.privacy .settings .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.privacy .settings .tabs button{padding:7px 4px}
+
+.privacy .authorization-head{margin-bottom:15px}.authorization-head button{font-size:13px;padding:7px 10px}
+.privacy .auth-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);margin:24px 0;gap:30px}
+.privacy .auth-columns>div+div{border-left:1px solid var(--border);padding-left:25px}
+.privacy .optiongrid{grid-template-columns:1fr}
+.privacy .permline:hover{background:#f5faf8}
+.privacy .save12{margin-top:12px}.privacy .save12 button{font-size:13px;padding:6px 8px}
+.privacy .permline>span:first-child{font-size:15px}
+.privacy .permline>span:first-child small{display:inline-block;margin-left:10px}
+.privacy .permline strong{font-size:13px}
+.privacy .auth-columns .quick{margin:15px 0}
+.visitor-tools{margin-top:12px}.visitor-tools .quick{flex-wrap:wrap;gap:6px}
+@media(max-width:800px){
+.privacy .auth-columns{grid-template-columns:1fr;gap:20px}
+.privacy .auth-columns>div+div{border:0;padding:0}
+.privacy .settings{padding:14px}.privacy .settings .tabs button{font-size:13px;padding:9px 2px}
+.privacy .settings .tabs{gap:1px}
+.privacy .permline>span:first-child small{display:block;margin:1px 0}
+}
+@media(max-width:400px){.privacy .settings .tabs{grid-template-columns:1fr 1fr}.privacy .peergrid{grid-template-columns:repeat(4,1fr)}}

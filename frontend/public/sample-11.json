@@ -1,0 +1,953 @@
+{
+  "stage": "DONE",
+  "exchanges": [
+    {
+      "seq": 2,
+      "sender": "S01",
+      "peer": "S03",
+      "kind": "REQUEST",
+      "transport": "HTTP",
+      "protocol": "A2A",
+      "version": "1.0",
+      "cardUrl": "http://127.0.0.1:8001/agents/S03/.well-known/agent-card.json",
+      "url": "http://127.0.0.1:8001/agents/S03/a2a",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": "3b6317498f6a4773b588d1b073aac828",
+        "method": "SendMessage",
+        "params": {
+          "message": {
+            "messageId": "55f2c77c765a4e4786a1f5c678d9c2b7",
+            "role": "ROLE_USER",
+            "parts": [
+              {
+                "text": "方便顺路带一份吗？鸡腿饭，12:30 前到图书馆门口，8.00 积分"
+              },
+              {
+                "data": {
+                  "skill": "tuntun.cooperate",
+                  "kind": "REQUEST",
+                  "sender": "S01",
+                  "card": {
+                    "food": "鸡腿饭",
+                    "place": "图书馆门口",
+                    "by": "12:30",
+                    "reward": 800
+                  },
+                  "round": 1
+                },
+                "mediaType": "application/json"
+              }
+            ],
+            "contextId": "f48c32a7bf3c4ae59858b705e22917df"
+          }
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": "3b6317498f6a4773b588d1b073aac828",
+        "result": {
+          "message": {
+            "messageId": "c04e311674774529804f474f2533ed1c",
+            "role": "ROLE_AGENT",
+            "parts": [
+              {
+                "text": "已交给主人决定，尚未接单。"
+              },
+              {
+                "data": {
+                  "agent": "S03",
+                  "screen": "ASK_OWNER"
+                },
+                "mediaType": "application/json"
+              }
+            ],
+            "contextId": "f48c32a7bf3c4ae59858b705e22917df"
+          }
+        }
+      },
+      "started": 1797603347165,
+      "finished": 1797603347222
+    },
+    {
+      "seq": 3,
+      "sender": "S01",
+      "peer": "S18",
+      "kind": "REQUEST",
+      "transport": "HTTP",
+      "protocol": "A2A",
+      "version": "1.0",
+      "cardUrl": "http://127.0.0.1:8001/agents/S18/.well-known/agent-card.json",
+      "url": "http://127.0.0.1:8001/agents/S18/a2a",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": "77b879fa6a544fe3ae8ac5fb0c7eac92",
+        "method": "SendMessage",
+        "params": {
+          "message": {
+            "messageId": "358e50ec46da41d4ac143dfc4a6cdf84",
+            "role": "ROLE_USER",
+            "parts": [
+              {
+                "text": "方便顺路带一份吗？鸡腿饭，12:30 前到图书馆门口，8.00 积分"
+              },
+              {
+                "data": {
+                  "skill": "tuntun.cooperate",
+                  "kind": "REQUEST",
+                  "sender": "S01",
+                  "card": {
+                    "food": "鸡腿饭",
+                    "place": "图书馆门口",
+                    "by": "12:30",
+                    "reward": 800
+                  },
+                  "round": 1
+                },
+                "mediaType": "application/json"
+              }
+            ],
+            "contextId": "f48c32a7bf3c4ae59858b705e22917df"
+          }
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": "77b879fa6a544fe3ae8ac5fb0c7eac92",
+        "result": {
+          "message": {
+            "messageId": "7567852311da45cf8b466c90ecda076c",
+            "role": "ROLE_AGENT",
+            "parts": [
+              {
+                "text": "已交给主人决定，尚未接单。"
+              },
+              {
+                "data": {
+                  "agent": "S18",
+                  "screen": "ASK_OWNER"
+                },
+                "mediaType": "application/json"
+              }
+            ],
+            "contextId": "f48c32a7bf3c4ae59858b705e22917df"
+          }
+        }
+      },
+      "started": 1797603347165,
+      "finished": 1797603347222
+    },
+    {
+      "seq": 4,
+      "sender": "S01",
+      "peer": "S08",
+      "kind": "REQUEST",
+      "transport": "HTTP",
+      "protocol": "A2A",
+      "version": "1.0",
+      "cardUrl": "http://127.0.0.1:8001/agents/S08/.well-known/agent-card.json",
+      "url": "http://127.0.0.1:8001/agents/S08/a2a",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": "58f796e70a5e4da986d507cd74a9ed86",
+        "method": "SendMessage",
+        "params": {
+          "message": {
+            "messageId": "b55e54ecf42c4e578b973d7dc490b856",
+            "role": "ROLE_USER",
+            "parts": [
+              {
+                "text": "方便顺路带一份吗？鸡腿饭，12:30 前到图书馆门口，8.00 积分"
+              },
+              {
+                "data": {
+                  "skill": "tuntun.cooperate",
+                  "kind": "REQUEST",
+                  "sender": "S01",
+                  "card": {
+                    "food": "鸡腿饭",
+                    "place": "图书馆门口",
+                    "by": "12:30",
+                    "reward": 800
+                  },
+                  "round": 1
+                },
+                "mediaType": "application/json"
+              }
+            ],
+            "contextId": "f48c32a7bf3c4ae59858b705e22917df"
+          }
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": "58f796e70a5e4da986d507cd74a9ed86",
+        "result": {
+          "message": {
+            "messageId": "25aa210bbbd74deaae08b8fe3f5bedf6",
+            "role": "ROLE_AGENT",
+            "parts": [
+              {
+                "text": "已交给主人决定，尚未接单。"
+              },
+              {
+                "data": {
+                  "agent": "S08",
+                  "screen": "ASK_OWNER"
+                },
+                "mediaType": "application/json"
+              }
+            ],
+            "contextId": "f48c32a7bf3c4ae59858b705e22917df"
+          }
+        }
+      },
+      "started": 1797603347173,
+      "finished": 1797603347222
+    },
+    {
+      "seq": 8,
+      "sender": "S03",
+      "peer": "S01",
+      "kind": "COUNTER",
+      "transport": "HTTP",
+      "protocol": "A2A",
+      "version": "1.0",
+      "cardUrl": "http://127.0.0.1:8001/agents/S01/.well-known/agent-card.json",
+      "url": "http://127.0.0.1:8001/agents/S01/a2a",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": "3f576e07501e4531a59d89fa040f4f3e",
+        "method": "SendMessage",
+        "params": {
+          "message": {
+            "messageId": "fdb554d5d42246e1b4bba57d888af6b5",
+            "role": "ROLE_USER",
+            "parts": [
+              {
+                "text": "主人提议调整约定，可以吗？鸡腿饭，12:45 前到南门，10.01 积分"
+              },
+              {
+                "data": {
+                  "skill": "tuntun.cooperate",
+                  "kind": "COUNTER",
+                  "sender": "S03",
+                  "card": {
+                    "food": "鸡腿饭",
+                    "place": "南门",
+                    "by": "12:45",
+                    "reward": 1001
+                  }
+                },
+                "mediaType": "application/json"
+              }
+            ],
+            "contextId": "f48c32a7bf3c4ae59858b705e22917df"
+          }
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": "3f576e07501e4531a59d89fa040f4f3e",
+        "result": {
+          "message": {
+            "messageId": "bda28adb34b2471e8fbf626533ec460f",
+            "role": "ROLE_AGENT",
+            "parts": [
+              {
+                "text": "豚豚已收到这条更新。"
+              },
+              {
+                "data": {
+                  "agent": "S01",
+                  "received": "fdb554d5d42246e1b4bba57d888af6b5",
+                  "kind": "COUNTER"
+                },
+                "mediaType": "application/json"
+              }
+            ],
+            "contextId": "f48c32a7bf3c4ae59858b705e22917df"
+          }
+        }
+      },
+      "started": 1797603348279,
+      "finished": 1797603348313
+    },
+    {
+      "seq": 9,
+      "sender": "S01",
+      "peer": "S03",
+      "kind": "COMMIT",
+      "transport": "HTTP",
+      "protocol": "A2A",
+      "version": "1.0",
+      "cardUrl": "http://127.0.0.1:8001/agents/S03/.well-known/agent-card.json",
+      "url": "http://127.0.0.1:8001/agents/S03/a2a",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": "49582192ae5a4a70a21b07418a5296a8",
+        "method": "SendMessage",
+        "params": {
+          "message": {
+            "messageId": "d251fc8640cf4980bd95d1779b9602f1",
+            "role": "ROLE_USER",
+            "parts": [
+              {
+                "text": "主人确认见面和冻结积分，按约定交接。鸡腿饭，12:45 前到南门，10.01 积分"
+              },
+              {
+                "data": {
+                  "skill": "tuntun.cooperate",
+                  "kind": "COMMIT",
+                  "sender": "S01",
+                  "order": 1,
+                  "card": {
+                    "food": "鸡腿饭",
+                    "place": "南门",
+                    "by": "12:45",
+                    "reward": 1001
+                  }
+                },
+                "mediaType": "application/json"
+              }
+            ],
+            "contextId": "f48c32a7bf3c4ae59858b705e22917df"
+          }
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": "49582192ae5a4a70a21b07418a5296a8",
+        "result": {
+          "message": {
+            "messageId": "1232d95c76ac4e14b704c53614bdcf5a",
+            "role": "ROLE_AGENT",
+            "parts": [
+              {
+                "text": "豚豚已收到这条更新。"
+              },
+              {
+                "data": {
+                  "agent": "S03",
+                  "received": "d251fc8640cf4980bd95d1779b9602f1",
+                  "kind": "COMMIT"
+                },
+                "mediaType": "application/json"
+              }
+            ],
+            "contextId": "f48c32a7bf3c4ae59858b705e22917df"
+          }
+        }
+      },
+      "started": 1797603348823,
+      "finished": 1797603348836
+    },
+    {
+      "seq": 10,
+      "sender": "S01",
+      "peer": "S18",
+      "kind": "CLOSED",
+      "transport": "HTTP",
+      "protocol": "A2A",
+      "version": "1.0",
+      "cardUrl": "http://127.0.0.1:8001/agents/S18/.well-known/agent-card.json",
+      "url": "http://127.0.0.1:8001/agents/S18/a2a",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": "7b22ec5161a74468b78d8bac8e9e74d9",
+        "method": "SendMessage",
+        "params": {
+          "message": {
+            "messageId": "14e21ff871d34373a101cafc51ff98e4",
+            "role": "ROLE_USER",
+            "parts": [
+              {
+                "text": "已经有人帮忙了，谢谢！"
+              },
+              {
+                "data": {
+                  "skill": "tuntun.cooperate",
+                  "kind": "CLOSED",
+                  "sender": "S01"
+                },
+                "mediaType": "application/json"
+              }
+            ],
+            "contextId": "f48c32a7bf3c4ae59858b705e22917df"
+          }
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": "7b22ec5161a74468b78d8bac8e9e74d9",
+        "result": {
+          "message": {
+            "messageId": "aa5406baf2eb486e924644a55d7113c8",
+            "role": "ROLE_AGENT",
+            "parts": [
+              {
+                "text": "豚豚已收到这条更新。"
+              },
+              {
+                "data": {
+                  "agent": "S18",
+                  "received": "14e21ff871d34373a101cafc51ff98e4",
+                  "kind": "CLOSED"
+                },
+                "mediaType": "application/json"
+              }
+            ],
+            "contextId": "f48c32a7bf3c4ae59858b705e22917df"
+          }
+        }
+      },
+      "started": 1797603348836,
+      "finished": 1797603348848
+    },
+    {
+      "seq": 11,
+      "sender": "S01",
+      "peer": "S08",
+      "kind": "CLOSED",
+      "transport": "HTTP",
+      "protocol": "A2A",
+      "version": "1.0",
+      "cardUrl": "http://127.0.0.1:8001/agents/S08/.well-known/agent-card.json",
+      "url": "http://127.0.0.1:8001/agents/S08/a2a",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": "ca82c342a920418ba5579be3c9674bf6",
+        "method": "SendMessage",
+        "params": {
+          "message": {
+            "messageId": "ff7e5fb1b26b49f38eb1e78f76e0d656",
+            "role": "ROLE_USER",
+            "parts": [
+              {
+                "text": "已经有人帮忙了，谢谢！"
+              },
+              {
+                "data": {
+                  "skill": "tuntun.cooperate",
+                  "kind": "CLOSED",
+                  "sender": "S01"
+                },
+                "mediaType": "application/json"
+              }
+            ],
+            "contextId": "f48c32a7bf3c4ae59858b705e22917df"
+          }
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": "ca82c342a920418ba5579be3c9674bf6",
+        "result": {
+          "message": {
+            "messageId": "d626d8f272eb43859ac750b1ac15eaa8",
+            "role": "ROLE_AGENT",
+            "parts": [
+              {
+                "text": "豚豚已收到这条更新。"
+              },
+              {
+                "data": {
+                  "agent": "S08",
+                  "received": "ff7e5fb1b26b49f38eb1e78f76e0d656",
+                  "kind": "CLOSED"
+                },
+                "mediaType": "application/json"
+              }
+            ],
+            "contextId": "f48c32a7bf3c4ae59858b705e22917df"
+          }
+        }
+      },
+      "started": 1797603348849,
+      "finished": 1797603348861
+    },
+    {
+      "seq": 12,
+      "sender": "S03",
+      "peer": "S01",
+      "kind": "DELIVER",
+      "transport": "HTTP",
+      "protocol": "A2A",
+      "version": "1.0",
+      "cardUrl": "http://127.0.0.1:8001/agents/S01/.well-known/agent-card.json",
+      "url": "http://127.0.0.1:8001/agents/S01/a2a",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": "eaf222b4e31b455cbcf1e9659af1d403",
+        "method": "SendMessage",
+        "params": {
+          "message": {
+            "messageId": "d30fa765a97242459ac30b5e7f9cc9df",
+            "role": "ROLE_USER",
+            "parts": [
+              {
+                "text": "已经送到，请主人核对。"
+              },
+              {
+                "data": {
+                  "skill": "tuntun.cooperate",
+                  "kind": "DELIVER",
+                  "sender": "S03",
+                  "order": 1
+                },
+                "mediaType": "application/json"
+              }
+            ],
+            "contextId": "f48c32a7bf3c4ae59858b705e22917df"
+          }
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": "eaf222b4e31b455cbcf1e9659af1d403",
+        "result": {
+          "message": {
+            "messageId": "c1a4878ce2db47a2b556665739965edf",
+            "role": "ROLE_AGENT",
+            "parts": [
+              {
+                "text": "豚豚已收到这条更新。"
+              },
+              {
+                "data": {
+                  "agent": "S01",
+                  "received": "d30fa765a97242459ac30b5e7f9cc9df",
+                  "kind": "DELIVER"
+                },
+                "mediaType": "application/json"
+              }
+            ],
+            "contextId": "f48c32a7bf3c4ae59858b705e22917df"
+          }
+        }
+      },
+      "started": 1797603351780,
+      "finished": 1797603351825
+    },
+    {
+      "seq": 13,
+      "sender": "S01",
+      "peer": "S03",
+      "kind": "CONFIRM",
+      "transport": "HTTP",
+      "protocol": "A2A",
+      "version": "1.0",
+      "cardUrl": "http://127.0.0.1:8001/agents/S03/.well-known/agent-card.json",
+      "url": "http://127.0.0.1:8001/agents/S03/a2a",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": "184caa98dab84bbc93df6db47906ab55",
+        "method": "SendMessage",
+        "params": {
+          "message": {
+            "messageId": "c3ba4a51993a42c087284b17f8e43ad7",
+            "role": "ROLE_USER",
+            "parts": [
+              {
+                "text": "主人已确认收到，积分已放款。"
+              },
+              {
+                "data": {
+                  "skill": "tuntun.cooperate",
+                  "kind": "CONFIRM",
+                  "sender": "S01",
+                  "order": 1
+                },
+                "mediaType": "application/json"
+              }
+            ],
+            "contextId": "f48c32a7bf3c4ae59858b705e22917df"
+          }
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": "184caa98dab84bbc93df6db47906ab55",
+        "result": {
+          "message": {
+            "messageId": "6111c65d166a4925b7c30848e51f934f",
+            "role": "ROLE_AGENT",
+            "parts": [
+              {
+                "text": "豚豚已收到这条更新。"
+              },
+              {
+                "data": {
+                  "agent": "S03",
+                  "received": "c3ba4a51993a42c087284b17f8e43ad7",
+                  "kind": "CONFIRM"
+                },
+                "mediaType": "application/json"
+              }
+            ],
+            "contextId": "f48c32a7bf3c4ae59858b705e22917df"
+          }
+        }
+      },
+      "started": 1797603352273,
+      "finished": 1797603352285
+    },
+    {
+      "seq": 14,
+      "sender": "S01",
+      "peer": "S03",
+      "kind": "REVIEWS",
+      "transport": "HTTP",
+      "protocol": "A2A",
+      "version": "1.0",
+      "cardUrl": "http://127.0.0.1:8001/agents/S03/.well-known/agent-card.json",
+      "url": "http://127.0.0.1:8001/agents/S03/a2a",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": "8e0cb1e757a442db9bbaa27ffe782948",
+        "method": "SendMessage",
+        "params": {
+          "message": {
+            "messageId": "a235283a607f4a8f9a8ebc19c06ff3ed",
+            "role": "ROLE_USER",
+            "parts": [
+              {
+                "text": "主人已提交评价。"
+              },
+              {
+                "data": {
+                  "skill": "tuntun.cooperate",
+                  "kind": "REVIEWS",
+                  "sender": "S01",
+                  "order": 1,
+                  "stars": 5
+                },
+                "mediaType": "application/json"
+              }
+            ],
+            "contextId": "f48c32a7bf3c4ae59858b705e22917df"
+          }
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": "8e0cb1e757a442db9bbaa27ffe782948",
+        "result": {
+          "message": {
+            "messageId": "aa0c790aff7140f391256678bc3f8451",
+            "role": "ROLE_AGENT",
+            "parts": [
+              {
+                "text": "豚豚已收到这条更新。"
+              },
+              {
+                "data": {
+                  "agent": "S03",
+                  "received": "a235283a607f4a8f9a8ebc19c06ff3ed",
+                  "kind": "REVIEWS"
+                },
+                "mediaType": "application/json"
+              }
+            ],
+            "contextId": "f48c32a7bf3c4ae59858b705e22917df"
+          }
+        }
+      },
+      "started": 1797603352373,
+      "finished": 1797603352403
+    },
+    {
+      "seq": 15,
+      "sender": "S03",
+      "peer": "S01",
+      "kind": "REVIEWS",
+      "transport": "HTTP",
+      "protocol": "A2A",
+      "version": "1.0",
+      "cardUrl": "http://127.0.0.1:8001/agents/S01/.well-known/agent-card.json",
+      "url": "http://127.0.0.1:8001/agents/S01/a2a",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": "a692a4a33e854f899f7ccb4809eedfea",
+        "method": "SendMessage",
+        "params": {
+          "message": {
+            "messageId": "85f0853b7500463095cf468d433958a1",
+            "role": "ROLE_USER",
+            "parts": [
+              {
+                "text": "主人已提交评价。"
+              },
+              {
+                "data": {
+                  "skill": "tuntun.cooperate",
+                  "kind": "REVIEWS",
+                  "sender": "S03",
+                  "order": 1,
+                  "stars": 4
+                },
+                "mediaType": "application/json"
+              }
+            ],
+            "contextId": "f48c32a7bf3c4ae59858b705e22917df"
+          }
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": "a692a4a33e854f899f7ccb4809eedfea",
+        "result": {
+          "message": {
+            "messageId": "7ec29df8bb744e50aeb2312699346ff5",
+            "role": "ROLE_AGENT",
+            "parts": [
+              {
+                "text": "豚豚已收到这条更新。"
+              },
+              {
+                "data": {
+                  "agent": "S01",
+                  "received": "85f0853b7500463095cf468d433958a1",
+                  "kind": "REVIEWS"
+                },
+                "mediaType": "application/json"
+              }
+            ],
+            "contextId": "f48c32a7bf3c4ae59858b705e22917df"
+          }
+        }
+      },
+      "started": 1797603355361,
+      "finished": 1797603355392
+    }
+  ],
+  "messages": [
+    {
+      "protocol": "tuntun/1",
+      "task": "f48c32a7bf3c4ae59858b705e22917df",
+      "seq": 1,
+      "at": 1797603347,
+      "kind": "CONSENT",
+      "sender": "S01",
+      "recipient": "S01",
+      "text": "主人允许询问这份任务卡，尚未冻结积分。",
+      "payload": {
+        "card": {
+          "food": "鸡腿饭",
+          "place": "图书馆门口",
+          "by": "12:30",
+          "reward": 800
+        }
+      }
+    },
+    {
+      "protocol": "tuntun/1",
+      "task": "f48c32a7bf3c4ae59858b705e22917df",
+      "seq": 2,
+      "at": 1797603347,
+      "kind": "REQUEST",
+      "sender": "S01",
+      "recipient": "S03",
+      "text": "方便顺路带一份吗？鸡腿饭，12:30 前到图书馆门口，8.00 积分",
+      "payload": {
+        "card": {
+          "food": "鸡腿饭",
+          "place": "图书馆门口",
+          "by": "12:30",
+          "reward": 800
+        },
+        "round": 1
+      }
+    },
+    {
+      "protocol": "tuntun/1",
+      "task": "f48c32a7bf3c4ae59858b705e22917df",
+      "seq": 3,
+      "at": 1797603347,
+      "kind": "REQUEST",
+      "sender": "S01",
+      "recipient": "S18",
+      "text": "方便顺路带一份吗？鸡腿饭，12:30 前到图书馆门口，8.00 积分",
+      "payload": {
+        "card": {
+          "food": "鸡腿饭",
+          "place": "图书馆门口",
+          "by": "12:30",
+          "reward": 800
+        },
+        "round": 1
+      }
+    },
+    {
+      "protocol": "tuntun/1",
+      "task": "f48c32a7bf3c4ae59858b705e22917df",
+      "seq": 4,
+      "at": 1797603347,
+      "kind": "REQUEST",
+      "sender": "S01",
+      "recipient": "S08",
+      "text": "方便顺路带一份吗？鸡腿饭，12:30 前到图书馆门口，8.00 积分",
+      "payload": {
+        "card": {
+          "food": "鸡腿饭",
+          "place": "图书馆门口",
+          "by": "12:30",
+          "reward": 800
+        },
+        "round": 1
+      }
+    },
+    {
+      "protocol": "tuntun/1",
+      "task": "f48c32a7bf3c4ae59858b705e22917df",
+      "seq": 5,
+      "at": 1797603347,
+      "kind": "ASK_OWNER",
+      "sender": "S03",
+      "recipient": "S01",
+      "text": "时段、意愿均符合，等待主人决定。",
+      "payload": {
+        "voice": "严谨"
+      }
+    },
+    {
+      "protocol": "tuntun/1",
+      "task": "f48c32a7bf3c4ae59858b705e22917df",
+      "seq": 6,
+      "at": 1797603347,
+      "kind": "ASK_OWNER",
+      "sender": "S18",
+      "recipient": "S01",
+      "text": "时段、意愿均符合，等待主人决定。",
+      "payload": {
+        "voice": "严谨"
+      }
+    },
+    {
+      "protocol": "tuntun/1",
+      "task": "f48c32a7bf3c4ae59858b705e22917df",
+      "seq": 7,
+      "at": 1797603347,
+      "kind": "ASK_OWNER",
+      "sender": "S08",
+      "recipient": "S01",
+      "text": "时间合适！我去问主人。",
+      "payload": {
+        "voice": "爽快"
+      }
+    },
+    {
+      "protocol": "tuntun/1",
+      "task": "f48c32a7bf3c4ae59858b705e22917df",
+      "seq": 8,
+      "at": 1797603348,
+      "kind": "COUNTER",
+      "sender": "S03",
+      "recipient": "S01",
+      "text": "主人提议调整约定，可以吗？鸡腿饭，12:45 前到南门，10.01 积分",
+      "payload": {
+        "card": {
+          "food": "鸡腿饭",
+          "place": "南门",
+          "by": "12:45",
+          "reward": 1001
+        }
+      }
+    },
+    {
+      "protocol": "tuntun/1",
+      "task": "f48c32a7bf3c4ae59858b705e22917df",
+      "seq": 9,
+      "at": 1797603348,
+      "kind": "COMMIT",
+      "sender": "S01",
+      "recipient": "S03",
+      "text": "主人确认见面和冻结积分，按约定交接。鸡腿饭，12:45 前到南门，10.01 积分",
+      "payload": {
+        "order": 1,
+        "card": {
+          "food": "鸡腿饭",
+          "place": "南门",
+          "by": "12:45",
+          "reward": 1001
+        }
+      }
+    },
+    {
+      "protocol": "tuntun/1",
+      "task": "f48c32a7bf3c4ae59858b705e22917df",
+      "seq": 10,
+      "at": 1797603348,
+      "kind": "CLOSED",
+      "sender": "S01",
+      "recipient": "S18",
+      "text": "已经有人帮忙了，谢谢！",
+      "payload": {}
+    },
+    {
+      "protocol": "tuntun/1",
+      "task": "f48c32a7bf3c4ae59858b705e22917df",
+      "seq": 11,
+      "at": 1797603348,
+      "kind": "CLOSED",
+      "sender": "S01",
+      "recipient": "S08",
+      "text": "已经有人帮忙了，谢谢！",
+      "payload": {}
+    },
+    {
+      "protocol": "tuntun/1",
+      "task": "f48c32a7bf3c4ae59858b705e22917df",
+      "seq": 12,
+      "at": 1797603351,
+      "kind": "DELIVER",
+      "sender": "S03",
+      "recipient": "S01",
+      "text": "已经送到，请主人核对。",
+      "payload": {
+        "order": 1
+      }
+    },
+    {
+      "protocol": "tuntun/1",
+      "task": "f48c32a7bf3c4ae59858b705e22917df",
+      "seq": 13,
+      "at": 1797603352,
+      "kind": "CONFIRM",
+      "sender": "S01",
+      "recipient": "S03",
+      "text": "主人已确认收到，积分已放款。",
+      "payload": {
+        "order": 1
+      }
+    },
+    {
+      "protocol": "tuntun/1",
+      "task": "f48c32a7bf3c4ae59858b705e22917df",
+      "seq": 14,
+      "at": 1797603352,
+      "kind": "REVIEWS",
+      "sender": "S01",
+      "recipient": "S03",
+      "text": "主人已提交评价。",
+      "payload": {
+        "order": 1,
+        "stars": 5
+      }
+    },
+    {
+      "protocol": "tuntun/1",
+      "task": "f48c32a7bf3c4ae59858b705e22917df",
+      "seq": 15,
+      "at": 1797603355,
+      "kind": "REVIEWS",
+      "sender": "S03",
+      "recipient": "S01",
+      "text": "主人已提交评价。",
+      "payload": {
+        "order": 1,
+        "stars": 4
+      }
+    }
+  ]
+}

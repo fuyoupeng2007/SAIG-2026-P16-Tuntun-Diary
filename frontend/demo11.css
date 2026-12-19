@@ -1,0 +1,14 @@
+.meal11 .current11{padding:17px 21px;border-radius:15px;background:#dff1e9;margin:0 0 16px;color:#0f524c}
+.meal11 .current11 p{margin-top:4px}
+.meal11 .stage-pair{align-items:start}
+.meal11 .agent-title .btn{padding:7px 12px;font-size:13px}
+.meal11 .stage-lead{padding:0;background:none;border:0}
+.meal11 .conversation .compose a{font-size:13px}
+.meal11 .allow11{display:flex;align-items:flex-start;gap:9px;font-size:14px;background:#fff4d9;border-radius:11px;padding:13px;margin-top:12px}
+.meal11 .allow11 input{accent-color:#12665f;width:18px;height:18px;flex:none}
+.meal11 .receipt11{background:#174e52;color:white}
+.meal11 .receipt11 p,.meal11 .receipt11 small{color:#ccede0}
+.meal11 .receipt11 h2{margin:9px 0;color:white}
+@media(min-width:901px){.meal11 .messages{height:clamp(300px,39vh,510px)}}
+@media(max-width:600px){.meal11 .quick11{flex-wrap:nowrap;overflow:auto;scrollbar-width:thin}.meal11 .quick11 button{flex:none}.meal11 .agent-title .btn{font-size:12px;padding:6px}.meal11 .conversation .compose a{font-size:12px}.meal11 .current11{padding:13px}}
+

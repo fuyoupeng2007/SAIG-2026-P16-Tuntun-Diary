@@ -1,0 +1,29 @@
+.role12{padding:13px 19px;margin-bottom:14px}
+.speaker12{display:flex;align-items:center;gap:12px;font-weight:600;color:#17494b;flex:none;max-width:100%}
+.role12 select,.guest12 select{font-weight:600}
+.role12 .owner-prompts{gap:7px;border-top:1px solid #e5eeeb;padding-top:10px;margin-top:10px}
+.owner-prompts button,.write12 .row:first-child button{padding:6px 10px;font-size:13px}
+.owner-prompts a{font-size:13px;color:#00766c;font-weight:600;margin-right:9px}
+.public12{min-height:68px}
+.guest12{width:min(900px,94%);margin:26px auto}
+.guest12 h2{margin:0}
+.thread12{margin-top:18px;padding:0;overflow:hidden}
+.thread12>.between{padding:16px 22px;border-bottom:1px solid #dce7e2}
+.flow12{height:clamp(288px,46vh,640px);overflow-y:auto;padding:22px;background:#f7faf8}
+.blank12{padding:38px 10px;text-align:center}
+.blank12 p{margin-top:8px}
+.exchange12+.exchange12{margin-top:16px}
+.guest-sent,.bot-answer{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.guest-sent{align-items:flex-end}
+.guest-sent div,.bot-answer div{border:1px solid #dce8e3;padding:10px 15px;border-radius:4px 16px 16px 16px;overflow-wrap:anywhere;background:white;max-width:90%}
+.guest-sent div{background:#11685e;color:white;border-color:#11685e;border-radius:16px 4px 16px 16px}
+.bot-answer{margin-top:8px}
+.receipt12{font-size:13px;text-align:right;margin-top:5px}
+.write12{padding:17px 22px}
+.write12>.row{gap:7px}
+.write12 textarea{flex:1;resize:vertical}
+.write12 p{font-size:12px;margin-top:8px}
+.write12 .cooldown12{border-radius:10px;padding:9px 12px;color:#805022;background:#fff5e0;font-size:14px}
+.thread12 .bot-answer div{white-space:pre-wrap;line-height:1.6}
+@media(max-width:600px){.role12,.write12,.flow12{padding:12px}.guest12 h1{font-size:23px}.speaker12{flex-wrap:wrap;gap:6px}.role12 .row{gap:7px}.guest12 .speaker12 select,.role12 select{font-size:13px}.guest12 .speaker12 select{max-width:165px}.public12{min-height:46px}.role12 .owner-prompts a{width:100%}.write12 form{align-items:stretch}.write12 form button{padding:7px}.role12{margin-top:12px}}
+

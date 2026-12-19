@@ -1,0 +1,92 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>豚豚带饭 · A2A 协议文档</title><style>@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;background:#eaf1ee;color:#173b3f;font:15px/1.65 "Microsoft YaHei UI",sans-serif;overflow-wrap:anywhere}nav{background:#103f43;color:white;padding:14px 4%;display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav a{color:#c6ffdf}nav a:first-of-type{margin-left:auto}main{position:relative;width:min(210mm,100%);margin:20px auto;background:white;padding:12mm 14mm 18mm;min-height:297mm;break-after:page}main:last-child{break-after:auto}header{padding:18px 22px;background:#103f43;color:white;border-radius:15px;margin-bottom:18px}small{color:#abe6cd;font-weight:bold;letter-spacing:1.5px}h1{font-size:24px;margin:6px 0 0}h2{font-size:17px;margin:15px 0 5px;color:#056b61}p{margin:7px 0}code,pre{font:14px/1.5 Consolas,"Microsoft YaHei UI",monospace}code{background:#ebf4ee;color:#005c56;padding:1px 3px}pre{background:#143e42;color:#c2f5da;border-radius:12px;padding:12px 16px;white-space:pre-wrap;word-break:break-all;margin:10px 0}table{width:100%;border-collapse:collapse;margin:12px 0}th,td{text-align:left;padding:7px 9px;border-bottom:1px solid #d8e7e2;font-size:14px}th,.tip{background:#e7f5ee;color:#115c55}.tip{padding:10px 13px;border-radius:9px}a{color:#00695f;font-weight:bold}footer{position:absolute;bottom:9mm;left:14mm;right:14mm;display:flex;justify-content:space-between;border-top:1px solid #d7e7df;padding-top:9px;font-size:12px;color:#42726e}.dense{font-size:14px;line-height:1.55}.dense pre,.dense code,.dense th,.dense td{font-size:13px}.dense p{margin:5px 0}.dense h2{margin-top:9px}.dense th,.dense td{padding:6px}.small{font-size:13px}.small pre,.small code,.small th,.small td{font-size:12px}.small header{padding:10px 16px;margin-bottom:8px}@media screen and (max-width:790px){main{padding:18px 15px 65px;min-height:0}h1{font-size:21px}nav a:first-of-type{margin:0}th,td{font-size:12px!important;padding:6px!important}table{table-layout:fixed}footer{left:12px;right:12px;bottom:12px}}@media print{body{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}nav{display:none}main{margin:0;height:296.6mm;min-height:0}}</style><body><nav><b>#11　/　协议文档</b><a href="protocol-11.pdf" download="豚豚带饭-A2A协议.pdf">下载协议 PDF ↓</a><a href="sample-11.json" download="A2A互助单.json">下载实测 JSON ↓</a><a href="/live-11?practice=new">打开同屏演示 →</a></nav><main class=""><div><header><small>T02　 /　 #11　　 A2A 1.0　 ·　 tuntun/1</small><h1>豚豚带饭 · A2A 协议与实测报文</h1></header><p>样例来自本机独立演练。S01 询问三位同学，S03 提出改约，双方确认后完成交接、放款和互评。下表为同一次任务的三条实测回执。</p><table><tr><th>发起 → 接收</th><th>开始时间 · 毫秒</th><th>结束时间 · 毫秒</th><th>预筛结果</th></tr><tr><td>S01 → S03</td><td>1797603347165</td><td>1797603347222</td><td>ASK_OWNER</td></tr><tr><td>S01 → S18</td><td>1797603347165</td><td>1797603347222</td><td>ASK_OWNER</td></tr><tr><td>S01 → S08</td><td>1797603347173</td><td>1797603347222</td><td>ASK_OWNER</td></tr></table><p class="tip">三次 HTTP 请求时间有交集。ASK_OWNER 表示正在请示各自的主人。此时还没有接单，也没有冻结积分。</p><h2 id="wire">邀请示例　/　S01 → S03</h2><p>以下为内部 SendMessage 的 <code>params.message.parts[1].data</code> 原文。外部客户端请按第 2 页和第 3 页的公开接口发起委托。</p><pre>{
+  "skill": "tuntun.cooperate",
+  "kind": "REQUEST",
+  "sender": "S01",
+  "card": {
+    "food": "鸡腿饭",
+    "place": "图书馆门口",
+    "by": "12:30",
+    "reward": 800
+  },
+  "round": 1
+}</pre><h2>收到的答复　/　result.message.parts[1].data</h2><pre>{"agent":"S03","screen":"ASK_OWNER"}</pre><p>本单共 11 次收发，15 条业务事件。request.id 与 response.id 配对。reward 使用百分之一积分，800 表示 8.00 虚拟积分。</p></div><footer><span>豚豚互助　/　仅限本机虚拟演练</span><b>01　/　08</b></footer></main><main class="dense"><div><header><small>T02　 /　 #11　　 A2A 1.0　 ·　 tuntun/1</small><h1>智能体发现与三方演示</h1></header><h2>三只豚豚同屏验收</h2>
+<p>打开<a href="http://127.0.0.1:3001/live-11?practice=new">同屏演示</a>。默认例句会预览三位人选，展示每位是否在线。由 S01 同意询问后，三只豚豚各自收件、预筛并回复。展开「核对本轮并发时间和请求编号」，当最晚发出的请求不晚于最早结束的请求时，三段收发时间有交集。</p>
+<p>帮助方可同意、改约或婉拒。S01 接受一人的条件后只冻结一笔，其余待答邀请结束。帮助方确认送达后，S01 确认收到才放款。双方分别评价，完成一单。</p>
+<p>在「我的豚豚」选择协议模式和「预览附近同学」，核对名单后才发送。整单沿用发起时的绑定。双方互评后自动生成 JSON，点「导出本单 JSON」下载。文件包含 binding、messages、exchanges、settlement 和 reviews。接单人仅获得本人相关的收发记录。</p>
+<h2>在本机接通两只豚豚</h2>
+<p>先运行工程根目录的 <code>启动六题演示.cmd</code> 或 <code>.\start-all.ps1</code>。打开<a href="http://127.0.0.1:3001/connect?practice=new">双端互联</a>，左边是来访者 S02，右边是主人 S01。选「帮忙带饭」和「补齐其余信息」，再「提交 A2A 委托」。在右边进入 #11，核对收件人和回传范围。点击「单独打开」让另一位虚拟主人单独答复。每位主人都可拒绝。选「另开主人窗口」可以保留来访端并实时查看阶段。在核对页点「回到来访端查询」会定位到对应来访者、接口和委托。</p>
+<p>接口按 <a href="https://a2a-protocol.org/latest/specification/">A2A 1.0 规范</a> 实现下表的操作。在本机用 <a href="https://github.com/a2aproject/a2a-python">官方 Python SDK</a> 1.4.1 实测两种绑定。只监听 127.0.0.1。未提供跨设备认证、TLS、gRPC、流式、推送与扩展名片，未做全规范认证。演示编号可切换，请勿映射到真人或对公网转发端口。</p>
+<table>
+<tr><th>目的</th><th>JSON-RPC 2.0 的 method</th><th>HTTP+JSON</th></tr>
+<tr><td>发现</td><td>两种方式都先 GET <code>/.well-known/agent-card.json</code></td><td>看 <code>supportedInterfaces</code> 的 url、protocolBinding、protocolVersion</td></tr>
+<tr><td>对话或发委托</td><td>SendMessage</td><td>POST <code>/rest/message:send</code></td></tr>
+<tr><td>查询任务</td><td>GetTask</td><td>GET <code>/rest/tasks/{id}</code></td></tr>
+<tr><td>列出来访任务</td><td>ListTasks</td><td>GET <code>/rest/tasks?pageSize=10</code></td></tr>
+<tr><td>撤销未接受的委托或待审请求</td><td>CancelTask</td><td>POST <code>/rest/tasks/{id}:cancel</code>，正文 <code>{}</code></td></tr>
+</table>
+<p>服务地址 <code>http://127.0.0.1:8001</code>。根地址对应 S01，还可以给上表所有路径加 <code>/agents/S06</code> 等前缀，对应 S01 到 S20。别的调用方只需读<a href="http://127.0.0.1:8001/.well-known/agent-card.json">智能体名片</a>，按声明的版本和路径发请求。调用操作时带 <code>A2A-Version: 1.0</code>，正文为 UTF-8，<code>Content-Type: application/json</code>。JSON-RPC 统一 POST <code>/a2a</code>，HTTP+JSON 请求直接使用 params 内容并直接读取结果。</p></div><footer><span>豚豚互助　/　仅限本机虚拟演练</span><b>02　/　08</b></footer></main><main class="dense"><div><header><small>T02　 /　 #11　　 A2A 1.0　 ·　 tuntun/1</small><h1>公开接口 · 多轮对话和委托</h1></header><h2>可复制的最小请求</h2>
+<pre>{"jsonrpc":"2.0","id":"call-01","method":"SendMessage","params":{"message":{"messageId":"demo-text-01","role":"ROLE_USER","parts":[{"text":"谁能帮我带份鸡腿饭"}]},"configuration":{"returnImmediately":true}}}</pre>
+<p>读 <code>result.task.id</code>、<code>result.task.contextId</code>、<code>result.task.status.state</code> 和 <code>result.task.status.message.parts[0].text</code>。如果状态为 <code>TASK_STATE_INPUT_REQUIRED</code>，用新的 messageId，带上上次的 taskId 和 contextId，继续填缺项。</p>
+<pre>{"jsonrpc":"2.0","id":"call-02","method":"SendMessage","params":{"message":{"messageId":"demo-text-02","role":"ROLE_USER","taskId":"替换为上次的任务号","contextId":"替换为上次的上下文号","parts":[{"text":"图书馆门口，十二点半前，给八积分"}]},"configuration":{"returnImmediately":true}}}</pre>
+<p>拟卡完成后，读 <code>result.task.artifacts[0].parts[0].data.card</code>。此时只创建草稿，<code>requiresOwnerApproval</code> 为 true。若要真正委托，用新消息向 S01 提交单个 JSON part，不带旧 taskId。card 只接受预设餐品、公共交接点、24 小时制 HH:mm 和积分。reward 使用整数，100 表示 1 积分，允许 1 至 5000。兼容官方 SDK 的等值数字 800.0，拒绝 800.5 与字符串。</p>
+<pre>{"jsonrpc":"2.0","id":"call-03","method":"SendMessage","params":{"message":{"messageId":"demo-propose-01","role":"ROLE_USER","parts":[{"mediaType":"application/json","data":{"skill":"tuntun.handoff","card":{"food":"鸡腿饭","place":"图书馆门口","by":"12:30","reward":800}}}]},"configuration":{"returnImmediately":true}}}</pre>
+<h2>在另一端观察回复</h2>
+<p>未指定演练空间时，来访者默认 S02，访问 S02 时默认 S03。由<a href="http://127.0.0.1:3001/connect?practice=guest">本机主人</a>打开共用收件箱核对。独立演练使用自己的 X-Practice，任务只在原空间、原来访者和原接收者之间可查。公共演示空间和常规账本相互隔离。不要发送个人资料，SDK 共用收件箱可被本机其他使用者看到。</p>
+<pre>{"jsonrpc":"2.0","id":"read-01","method":"GetTask","params":{"id":"替换为委托任务号","historyLength":2}}</pre>
+<pre>{"jsonrpc":"2.0","id":"list-01","method":"ListTasks","params":{"pageSize":10,"historyLength":0}}</pre>
+<pre>{"jsonrpc":"2.0","id":"cancel-01","method":"CancelTask","params":{"id":"替换为未接受的任务号"}}</pre></div><footer><span>豚豚互助　/　仅限本机虚拟演练</span><b>03　/　08</b></footer></main><main class=""><div><header><small>T02　 /　 #11　　 A2A 1.0　 ·　 tuntun/1</small><h1>任务生命周期与接入测试</h1></header><p>•　等待本人决定时，状态为 <code>TASK_STATE_WORKING</code>。设置 <code>returnImmediately:true</code> 可先拿任务号再轮询。省略时连接等待至需要补充信息或任务终止。问答待批 120 秒，委托待核对 300 秒，超时或失去许可后拒绝。主人接手后的实际履约可能超过这个时间。</p>
+<p>•　委托依次读取 <code>metadata.phase</code>，常见顺序是 OWNER_REVIEW、ASK、OFFER、ACTIVE、DELIVERED、REVIEW、DONE。主人未同意分享阶段前不会发出邀请。获准后只报告阶段，不传改约内容、帮助方编号、评分或余额。结清互评为 COMPLETED，申请未获批为 REJECTED，撤回为 CANCELED，状态均带 TASK_STATE_ 前缀。</p>
+<p>•　只在等待本人接受之前支持来访者撤销委托。提交相同 messageId 与原消息重试返回同一任务。新意图请换 messageId，RPC id 用来配对请求和响应。不要用超时推断已经失败。ListTasks 使用 nextPageToken 翻页，默认省略历史和产物。</p>
+<p>•　不存在或越权读取返回 -32001，不可取消返回 -32002，参数或同号变参返回 -32602，内容格式不支持返回 -32005。请先看 JSON-RPC 的 error 或 HTTP 状态和错误正文，避免将错误当作许可。</p>
+<p>•　真实定位、电话、宿舍号、课表与真实支付不开放。虚拟楼栋只在规则允许申请且本人批准这一次后答复。允许答复某个积分或见面问题不代表授权执行。主人决定通过单独的本机演示界面完成。</p>
+<h2>两种接入复验</h2>
+<p>在工程根目录打开 PowerShell 执行以下命令。前两行使用标准库，第三、四行使用本机已安装的 SDK 独立环境。</p>
+<pre>backend\.venv\Scripts\python.exe deliverables\order-11\A2A示例.py
+backend\.venv\Scripts\python.exe deliverables\order-11\A2A示例.py --live
+interop\.venv\Scripts\python.exe interop\check.py
+interop\.venv\Scripts\python.exe interop\delegate.py</pre>
+<p>默认示例在独立空间发现、补卡、委托、查询和撤销。<code>--live</code> 只留下待核对的虚拟委托，可用 <code>--get 任务号</code> 查进度，或 <code>--cancel 任务号</code> 在主人接受前撤销。SDK 两份脚本使用独立演练，确认步骤由不同虚拟身份的测试请求模拟。对应证据为 <code>official-a2a.json</code> 与 <code>委托实测.json</code>。</p></div><footer><span>豚豚互助　/　仅限本机虚拟演练</span><b>04　/　08</b></footer></main><main class="dense"><div><header><small>T02　 /　 #11　　 A2A 1.0　 ·　 tuntun/1</small><h1>本机主人端 · 消息与请求头</h1></header><h2>本机互助消息如何传输</h2>
+<p><code>A2A互助单.json</code> 来自现场页的完整改约流程。exchanges 保存各次名片 URL、开始结束毫秒、请求与回执，不记录演练令牌或一次性凭据。messages 是按业务顺序保留的 <code>tuntun/1</code> 事件。发给同学的请求由 A2A SendMessage 包装，parts 分别是可读文本和结构化业务数据，JSON-RPC 读 <code>request.params.message</code> 和 <code>response.result.message</code>，HTTP+JSON 读 <code>request.message</code> 和 <code>response.message</code>。同学收到邀请先依设置预筛，再等该同学的主人确认。本地收件箱间使用一次性凭据验证原消息。外部客户端走上述公开技能，不可伪造内部事件或直接确认交易。</p>
+<h2>本机主人操作接口与业务事件</h2>
+<p>本机教学协议，使用 HTTP 和 UTF-8 JSON。S01 至 S20 均可发起，示例使用 S01。20 个本地线程各有自己的收件箱和筛选规则，每一批最多 3 个线程从同步点一起响应。主人可在主页面依次操作，也可点「单独打开」分别响应。生成模型仅用于本机聊天。它没有确认见面、用积分或替主人接单的接口。</p>
+<h2>五分钟复现</h2>
+<p>1. 启动本机服务，打开 <a href="http://127.0.0.1:3001/agent?practice=new">独立演练</a>。两个标签页之间切换请通过「单独打开」按钮，这会继承同一个演练空间。</p>
+<p>2. 想对接 API 时，在工程根运行 <code>backend\.venv\Scripts\python.exe deliverables\order-11\对接示例.py</code>。标准库脚本新建独立空间，用测试数据模拟每一项主人决定，改价、确认、重复同键、交接和互评都带断言。执行不修改常规账本。</p>
+<p>3. 本目录 <code>messages.json</code> 是 Chrome 实测原价成交的消息记录，<code>协商样本.json</code> 是客户端改价样本。发起时可传 <code>binding</code> 值 <code>JSONRPC</code> 或 <code>HTTP+JSON</code>。互评完成后以本人的身份 GET <code>/api/v1/agent/document?task=任务编号</code>。下文里的任务编号、版本和人选均应换成上次真实回执中的值。</p>
+<h2>请求约定</h2>
+<p>本机主人界面的服务前缀为 <code>http://127.0.0.1:3001/api/v1/</code>，也可直连回环端口 8001。第三方来访统一使用前文的 A2A 接口。</p>
+<table>
+<tr><th>请求头</th><th>要求</th></tr>
+<tr><td>Content-Type</td><td>application/json</td></tr>
+<tr><td>X-Demo-Actor</td><td>当前操作的虚拟主人编号。示例用 S01、S06。不得把这个本机角色开关当作生产身份凭证。</td></tr>
+<tr><td>Idempotency-Key</td><td>每个新 POST 使用 32 位十六进制随机标识。超时后仅在原动作、操作人、空间和参数完全一致时复用原键。</td></tr>
+<tr><td>X-Practice</td><td>先由 S01 使用 POST practice 和空对象新建演练，保存返回的 space。后续每个角色共用这个请求头。不传会落入常规库。</td></tr>
+</table></div><footer><span>豚豚互助　/　仅限本机虚拟演练</span><b>05　/　08</b></footer></main><main class=""><div><header><small>T02　 /　 #11　　 A2A 1.0　 ·　 tuntun/1</small><h1>发出邀请和协商条件</h1></header><h2>从对话到协商</h2>
+<p>对任务操作使用 POST <code>lab/meal</code>。状态查询优先使用 GET。以下每行均为独立 JSON 请求示例。字段 <code>by</code> 表示当天模拟的最晚送达时间，24 小时制。餐品、公共交接点只能从服务端返回的 foods、places 中选择。reward 单位为百分之一虚拟积分，1 到 5000 之间的整数。原话不发给其他豚豚。</p>
+<pre>{"cmd":"parse","text":"谁能帮我带份饭"}
+{"cmd":"parse","text":"鸡腿饭，图书馆门口，十二点半前，8积分","draft":{"food":"饭","place":"","by":"","reward":0}}
+{"cmd":"preview","card":{"food":"鸡腿饭","place":"图书馆门口","by":"12:30","reward":800}}
+{"cmd":"open","authorize":true,"audience":["S03","S18","S08"],"card":{"food":"鸡腿饭","place":"图书馆门口","by":"12:30","reward":800}}</pre>
+<p>先展示 preview.batch 的 id、理由和卡片，主人同意后才发出。发出时会重查匹配、双向授权、禁谈、限频和额度，预览人选变化则拒绝原请求。开放向所有人申请也仍须逐次确认。这个流程只允许模拟公共交接点，不查询私人位置。</p>
+<pre>{"cmd":"counter","id":"0348f63215354d35adde11b2c0abaebd","version":7,"authorize":true,"card":{"food":"鸡腿饭","place":"南门","by":"12:45","reward":1001}}
+{"cmd":"commit","id":"0348f63215354d35adde11b2c0abaebd","version":8,"authorize":true,"card":{"food":"鸡腿饭","place":"南门","by":"12:45","reward":1001}}</pre>
+<p>发起人用 GET <code>tasks?task=&lt;id&gt;</code> 读 task，省略查询参数返回本人历史及可用选项。受邀人用 GET <code>inbox?task=&lt;id&gt;</code> 读 task，响应只含自己收到或发出的消息及相关进度。回执中 id 是 32 位小写十六进制任务号，oid 是冻结后才出现的整数账本号。version 始终取 task.version，收件人不能用过滤后消息条数代替。后续变更须带 id 和 version。也可使用 POST lab/meal 的 get 命令加 id，每次读取换新键。</p></div><footer><span>豚豚互助　/　仅限本机虚拟演练</span><b>06　/　08</b></footer></main><main class=""><div><header><small>T02　 /　 #11　　 A2A 1.0　 ·　 tuntun/1</small><h1>从询问到互评 · 操作表</h1></header><table>
+<tr><th>阶段</th><th>谁来操作</th><th>命令、条件与去向</th></tr>
+<tr><td>草稿</td><td>S01</td><td>parse 可带 draft 多轮补充或修正。preview 只预览。open 带 authorize=true 和 audience，进入 ASK。</td></tr>
+<tr><td>ASK</td><td>收到 ASK_OWNER 的本人</td><td>yes 需要 authorize=true。counter 另给新 card，只可调时间、地点和积分。两者进入 OFFER。no 表示婉拒。</td></tr>
+<tr><td>ASK</td><td>S01</td><td>没有人待答时用 preview 加 id 预览，next 带 authorize=true 和新 audience。新一轮不重复询问。</td></tr>
+<tr><td>ASK 或 OFFER</td><td>S01</td><td>cancel 结束邀请，未冻结。</td></tr>
+<tr><td>OFFER</td><td>S01</td><td>pass 婉拒这份提议，恢复原卡继续等候。commit 带 authorize=true 和核对后的 card，确认约见并原子建单、冻结、接单，进入 ACTIVE。</td></tr>
+<tr><td>ACTIVE</td><td>帮助方</td><td>deliver 确认送达，进入 DELIVERED，保持冻结。</td></tr>
+<tr><td>DELIVERED</td><td>S01</td><td>confirm 带 authorize=true，确认收到并放款，进入 REVIEW。</td></tr>
+<tr><td>ACTIVE 或 DELIVERED</td><td>任一方</td><td>dispute 带 reason，支持 MISSING、MISMATCH、DELAY、CHECK。进入 DISPUTED，人工核查期间保持冻结。</td></tr>
+<tr><td>DISPUTED</td><td>演示管理员</td><td>在担保结算页全退、放款或分账。全退结束，其他裁决可互评。</td></tr>
+<tr><td>REVIEW</td><td>双方各一次</td><td>reviews 带整数 stars，范围 1 至 5。双方齐后 DONE。两人同时从同一版本提交评价时，只要新增内容仅为对方的独立评分，就能分别落账。每人仍只能评价一次。</td></tr>
+</table></div><footer><span>豚豚互助　/　仅限本机虚拟演练</span><b>07　/　08</b></footer></main><main class=""><div><header><small>T02　 /　 #11　　 A2A 1.0　 ·　 tuntun/1</small><h1>业务事件与异常处理</h1></header><h2>消息信封和进度</h2>
+<pre>{"protocol":"tuntun/1","task":"0348f63215354d35adde11b2c0abaebd","seq":2,"at":1797566400,"kind":"REQUEST","sender":"S01","recipient":"S06","text":"方便顺路带一份吗？鸡腿饭，12:30 前到图书馆门口，8.00 积分","payload":{"card":{"food":"鸡腿饭","place":"图书馆门口","by":"12:30","reward":800},"round":1}}</pre>
+<p>•　protocol 为固定版本，task 和 seq 合用去重。seq 从 1 递增，at 是 UTC 秒级时间戳。同秒按 seq 排序。sender、recipient 为虚拟编号，GROUP 只用于整组结束邀请。</p>
+<p>•　text 仅用于展示。业务分支取决于 kind 与 payload。CONSENT 是主人授权留痕，REQUEST 含 card 和 round。自动预筛发 BUSY、DECLINE 或 ASK_OWNER。只有主人可以发 OFFER 或 COUNTER。PASS 为拒绝提议，COMMIT 含最终 card 与 order。CLOSED 结束未中选人的邀请，CANCELLED 取消整单。DELIVER、CONFIRM、DISPUTE、REVIEWS 含 order。争议携带 reason，评价携带 stars。</p>
+<p>•　单独从担保结算或信用页操作时，任务读取会重新关联账本状态和评价。账本版本与协商消息序号各自独立。跨页面核对以 task.settlement、task.reviews 和账本事件为准。</p>
+<p>•　聊天入口为 POST <code>agent/chat</code>，可传 text、workspace=true、task 或 draft 以及最多六条短历史。source 区分 model、card、wallet、status、match、credit、privacy 等。它不执行写操作。规则预览由授权页另行处理，严禁直接信任自由文本去操作账户。</p>
+<h2>错误处理</h2>
+<p>响应使用 detail 描述原因。400 检查请求头。403 检查身份、主人许可和当前隐私规则。404 核对空间和任务号。409 可能是状态或版本过期、重试变参、重复评价、超限、候选人变化。422 检查字段类型与枚举。冲突后先重新读取最新卡片、对象和额度，再由主人决定是否继续。不要自动重放过期的同意。</p></div><footer><span>豚豚互助　/　仅限本机虚拟演练</span><b>08　/　08</b></footer></main></body></html>

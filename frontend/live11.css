@@ -1,0 +1,42 @@
+.entry11{margin:0 0 14px;padding:11px 15px;border:1px solid #cfe2d9;background:#fff;border-radius:14px}
+.entry11>div:first-child{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.entry11 span{font-size:13px;color:#456862}
+.doc11{gap:7px}
+.doc11 .btn,.doc11 button{font-size:13px;padding:8px 12px}
+.bar11{margin:0 0 16px}
+.live11 .bar11 h2{margin:2px 0 0;font-size:26px}
+main:has(.live11)>.heading{display:none}
+.live11{margin-top:22px;overflow-wrap:anywhere}
+.live11 h3{margin:0}
+.live11 .live-status h3{font-size:20px}
+.live11 .owner11{padding:16px 21px}
+.live11 .owner11 a:not(.btn){color:#006e64;font-weight:650;font-size:14px}
+.live11 .owner11 form input{flex:1 1 380px}
+.live11 .owner11 .task-terms{grid-template-columns:repeat(4,minmax(0,1fr));margin:14px 0}
+.live11 .task-terms>div{padding:8px 13px}
+.live11 .tip11{color:#395c60}
+.live11 .head11{margin:19px 3px 12px}
+.live11 .peer11{padding:19px;border-top:4px solid #72a79c}
+.live11 .peer11:nth-child(2){border-top-color:#89a4d6}
+.live11 .peer11:nth-child(3){border-top-color:#e6ad72}
+.live11 .peer11.picked11{border-color:#208879}
+.live11 .peer11 .on11{color:#0a7153;background:#e1f7ee;padding:4px 9px;border-radius:40px;letter-spacing:.25px}
+.live11 .peer11 .off11{color:#ad5116}
+.live11 .rank11{display:block;font:700 17px/36px Consolas,monospace;text-align:center;border-radius:12px;width:36px;color:#135c51;background:#ddf2eb}
+.live11 .peer11:nth-child(2) .rank11{color:#365782;background:#e2ebf9}
+.live11 .peer11:nth-child(3) .rank11{color:#884814;background:#fff0d9}
+.live11 .peer11 .box{padding:12px 14px}
+.live11 .peer11 .box p{color:#234f50}
+.live11 .peer11 button{padding:8px 11px;font-size:13px}
+.live11 .peer11 .row{gap:7px}
+.live11 .peer11 .open11{background:transparent;padding:5px 0;margin-top:6px}
+.live11 .actions11{margin-top:10px}
+.live11 .actions11 .box{margin:0}
+.live11 .history11{margin-top:14px}
+.live11 .timing11{margin:16px 0}
+.live11 summary{font-size:14px;color:#116861;cursor:pointer;font-weight:650}
+.live11 .history11 p,.live11 .timing11 p{font-size:13px;padding-top:6px}
+.live11 .exchange pre{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:1050px){.live11 .peer11{padding:14px}.live11 .peer11 .task-editor{grid-template-columns:minmax(0,1fr)}.live11 .peers11{gap:9px}}
+@media(max-width:800px){.live11 .peers11{grid-template-columns:1fr}.live11 .owner11 .task-terms{grid-template-columns:repeat(2,minmax(0,1fr))}.live11 .peer11 .task-editor{grid-template-columns:repeat(2,minmax(0,1fr))}.live11 .live-status h3{font-size:16px}.live11 .live-status{padding:15px;display:grid;grid-template-columns:1fr 1fr}.live11 .live-status button{grid-column:1/-1}.live11 .bar11 h2{font-size:22px}.live11 .owner11{padding:14px}.entry11 .doc11 .btn,.doc11 .btn,.doc11 button{padding:8px;font-size:13px}.entry11 span{font-size:12px}.entry11>div:first-child{gap:8px}.live11 .head11{gap:4px}}
+

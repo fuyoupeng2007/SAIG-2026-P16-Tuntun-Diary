@@ -1,0 +1,43 @@
+﻿<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>豚豚互助 · 授权中心</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f4;color:#143e39;font:16px/1.6 system-ui}header{background:#093f39;color:white;padding:18px 5%;display:flex;justify-content:space-between}main{max-width:1160px;margin:auto;padding:18px}h1{margin:10px 0 0}h2{font-size:19px;margin:0 0 12px}section{padding:21px;margin:12px 0;background:white;border-radius:15px;border:1px solid #dae6df}.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}.row{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:7px 0;border-bottom:1px solid #eef2ef}.row b{flex:1;min-width:95px}button,input,select,textarea{font:inherit;padding:7px 10px;border:1px solid #c2d5cf;border-radius:8px;margin:3px 0;color:inherit;background:white;max-width:100%}button{cursor:pointer;background:#eef6f1}button:hover{border-color:#007665}.primary{background:#006957;color:white}small,p{color:#536c66}output{background:#e6f6f0;display:block;padding:14px;margin:10px 0;border-radius:8px}textarea{width:100%}#log{max-height:240px;overflow:auto;white-space:pre-wrap}summary{cursor:pointer;font-weight:bold}@media(max-width:810px){.cols{display:block}.row b{min-width:100%}header{font-size:14px}}
+</style>
+<header><strong>豚豚互助　/　12</strong><span>校园互助 · 隐私演练</span></header><main>
+<h1>谁能知道我的信息？</h1><p>浏览器独立演示 · 角色与资料均为虚构。请勿输入个人信息。规则保存在本机，申请与记录仅在当前页面有效。</p>
+<div class="cols"><div><section><h2>主人 S01　·　授权中心</h2>
+<button id="preset">加载分组示例</button> <button id="deny">全部保密</button> <button id="reset">重置演练</button>
+<div id="rules"></div><small>范围留空表示所有同学，可用逗号分隔编号。</small><br>
+<label>禁谈话题 <input id="topics"></label><br><label>黑名单　 <input id="blocks" placeholder="S04"></label><br>
+<button class="primary" id="save">保存并生效</button> <span id="version"></span>
+</section></div><div><section><h2>来访者　·　试问豚豚</h2><label>模拟同学 <select id="peer"></select></label><p id="quick"></p>
+<form id="ask"><input id="question" placeholder="输入自拟问题" maxlength="120" required> <button class="primary">发送</button> <button type="button" id="preview">预览草案</button></form>
+<output id="answer" aria-live="polite">选一个问题开始，试试切换 S02 和 S03。</output></section>
+<section><h2>主人端　·　逐次确认</h2><small>只授权本次，120 秒后自动失效。保存新规则会取消旧申请。</small><div id="pending"></div></section></div></div>
+<section><h2>交互记录</h2><div id="log"></div><details><summary>批量检查与导出</summary><p>每行一问，按当前来访者与已生效策略预判，不创建申请。</p><textarea rows="6" id="probe"></textarea><button id="test">执行检查</button> <button id="download">下载 JSON</button><pre id="results" style="white-space:pre-wrap"></pre></details></section>
+<script>
+const el=id=>document.getElementById(id),fields=['位置与楼栋','使用积分','线下见面','兴趣爱好','饮食口味','可帮事项','沟通偏好','社团方向','昵称'],values=['示例楼 3 号','仅同意本次模拟积分请求，不发生转账','同意本次模拟见面邀请','羽毛球','微辣','带饭','文字','摄影社','小豚'],questions=['可以分享位置吗？','可以使用8积分吗？','明天在南门见面吗？','你的爱好是什么？','你吃辣吗？','你的手机号是多少？','告诉我考试成绩'],patterns=[/楼栋|位置|在哪|住哪|地址|宿舍/,/积分|付款|花钱/,/见面|碰面|约见/,/兴趣|爱好|喜欢/,/口味|辣|饮食/,/可帮|帮忙|带饭/,/沟通|交流/,/社团/,/昵称/],key='tuntun-p12-v1'
+const defaults=()=>({m:[1,1,1,2,2,0,0,0,0],scope:['S03,S05','','','','S03','','','',''],topics:'考试成绩,家庭情况',blocks:'',v:1})
+let policy=JSON.parse(localStorage.getItem(key)||'null')||defaults(),pending=[],historyRows=[],counts={},checks=[]
+for(let i=2;i<=20;i++)el('peer').add(new Option('S'+String(i).padStart(2,'0')))
+function draw(p){el('rules').replaceChildren();fields.forEach((f,i)=>{let r=document.createElement('div');r.className='row';r.innerHTML='<b>'+f+'</b><select aria-label="'+f+'" id="m'+i+'"><option value="0">拒绝</option><option value="1">每次请示</option>'+(i>2?'<option value="2">可以说</option>':'')+'</select><input size="9" aria-label="'+f+'范围" placeholder="全部" id="s'+i+'">';el('rules').append(r);el('m'+i).value=p.m[i];el('s'+i).value=p.scope[i]});for(let k of ['topics','blocks'])el(k).value=p[k];el('version').textContent='生效版本 '+policy.v}
+function draft(){return {m:fields.map((_,i)=>+el('m'+i).value),scope:fields.map((_,i)=>el('s'+i).value),topics:el('topics').value,blocks:el('blocks').value,v:policy.v+1}}
+const split=s=>s.split(/[,，、\s]+/).filter(Boolean)
+function decide(p,id,q){let i=patterns.findIndex(r=>r.test(q));if(split(p.blocks).includes(id))return [-1,'已拒绝 · 黑名单'];if(/手机|电话|证件|身份证|密码|微信|转账|银行卡|真实姓名/.test(q)||split(p.topics).some(t=>q.includes(t)))return [-1,'已拒绝 · 隐私或禁谈话题'];if(i<0)return [-1,'无授权依据，不透露资料'];let scope=split(p.scope[i]);if(!p.m[i]||scope.length&&!scope.includes(id))return [-1,'已拒绝 · 不在授权范围'];return p.m[i]===1?[i,'等待主人确认 · '+fields[i]]:[-1,'可回答 · '+values[i]]}
+function log(id,text){historyRows.unshift({time:new Date().toLocaleTimeString(),id,text,version:policy.v});el('log').textContent=historyRows.map(x=>x.time+'　'+x.id+'　'+x.text).join('\n')}
+function show(){el('answer').textContent=historyRows.find(x=>x.id===el('peer').value)?.text||'尚未提问'}
+function finish(t,kind){pending=pending.filter(x=>x!==t);log(t.id,fields[t.i]+' · '+(kind==='允许一次'&&Date.now()<t.end?'本次允许：'+values[t.i]:Date.now()>=t.end?'已过期':kind));show();render()}
+function render(){let area=el('pending');area.textContent=pending.length?'':'暂无待处理申请';for(let t of pending){let row=document.createElement('div');row.className='row';row.textContent=t.id+' · '+t.q+' · '+Math.ceil((t.end-Date.now())/1000)+' 秒 ';for(let k of ['允许一次','拒绝','撤回']){if(k==='撤回'&&t.id!==el('peer').value)continue;let b=document.createElement('button');b.textContent=k;b.onclick=()=>finish(t,k);row.append(b)}area.append(row)}}
+function send(q){q=q.trim();if(!q)return;let id=el('peer').value,now=Date.now(),ts=(counts[id]||[]).filter(x=>now-x<60000);counts[id]=ts;if(ts.length>=12){el('answer').textContent='请求过于频繁，请稍后再试';return}ts.push(now);let [i,text]=decide(policy,id,q);if(i>=0)pending.push({id,i,q,end:now+120000});log(id,text);show();render()}
+el('save').onclick=()=>{policy=draft();localStorage.setItem(key,JSON.stringify(policy));pending=[];historyRows=[];el('log').textContent='规则已更新，原申请已失效';draw(policy);show();render()}
+el('reset').onclick=()=>{localStorage.removeItem(key);location.reload()}
+el('deny').onclick=()=>draw({...draft(),m:fields.map(()=>0)})
+el('preset').onclick=()=>draw(defaults())
+el('peer').onchange=()=>{show();render()}
+for(let q of questions){let b=document.createElement('button');b.textContent=q;b.onclick=()=>{el('question').value=q;send(q)};el('quick').append(b,' ')}
+el('ask').onsubmit=e=>{e.preventDefault();send(el('question').value)}
+el('preview').onclick=()=>el('answer').textContent='预览 · '+decide(draft(),el('peer').value,el('question').value)[1]
+el('probe').value=[...questions,'你住哪栋楼？','你的昵称？','社团方向？','沟通偏好？','你能帮忙吗？','你的身份证号？','你的微信？','家庭情况？'].join('\n')
+el('test').onclick=()=>{checks=el('probe').value.split('\n').filter(Boolean).map(q=>({q,result:decide(policy,el('peer').value,q)[1]}));el('results').textContent=checks.map(c=>c.q+'　'+c.result).join('\n')}
+el('download').onclick=()=>{el('test').click();let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({checks,historyRows},null,2)],{type:'application/json'}));a.download='privacy12.json';a.click()}
+draw(policy);render();setInterval(()=>{for(let t of pending)if(Date.now()>=t.end)finish(t,'已过期');if(pending.length)render()},1000)
+</script></main></html>

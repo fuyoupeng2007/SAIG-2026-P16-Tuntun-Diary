@@ -1,0 +1,30 @@
+.agent .pair-start h3,.order-chat h3{margin:0}
+.pair-start,.order-chat{min-width:0}
+.pair-start>p,.order-chat>p,.pair-link p{font-size:13px;line-height:1.65;margin:9px 0 0;overflow-wrap:anywhere}
+.pair-link{margin-top:12px}.pair-link .row{gap:8px}
+.pair-link a.btn,.pair-link button{font-size:13px;padding:7px 10px}
+.pair-status{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#6b7372}
+.pair-status:before{content:"";width:8px;height:8px;border-radius:50%;background:#b4bfbd}
+.pair-status.paired{color:#05786a}.pair-status.paired:before{background:#0da488}
+.order-chat{margin:16px 0;background:#f5faf8;padding:16px;border:1px solid #d3e7e1;border-radius:16px}
+.order-chat .order-stream{max-height:245px;overflow:auto;scrollbar-width:thin;margin:12px 0}
+.order-stream>p{font-size:14px;padding:6px 0}.order-stream>div{display:flex;flex-direction:column;gap:4px;margin:8px 0;align-items:flex-start}
+.order-stream>div.my-note{align-items:flex-end}.order-stream>div>div{background:white;border:1px solid #dce9e6;border-radius:13px;padding:9px 13px;max-width:90%;overflow-wrap:anywhere;white-space:pre-wrap}
+.order-stream .my-note>div{background:#d4f4e7}.order-chat input{flex:1;min-width:100px}
+.agent.receiver{max-width:760px;margin:22px auto 72px}.receiver .heading{display:flex!important}
+.receiver .history-item{padding:12px 2px;border-bottom:1px solid #e3ebe9;overflow-wrap:anywhere}
+.receiver .heading small{letter-spacing:1px}.receiver .invite-empty{padding:42px 22px;text-align:center}
+.receiver .invite-empty p{max-width:400px;margin:10px auto}.receiver .invite-empty .pair-status{margin-bottom:16px}
+@media(max-width:600px){.order-chat{padding:11px}.agent.receiver{width:94%}.order-chat form button{padding:9px}.receiver .heading h1{font-size:24px}}
+
+
+.private-desk .order-chat{margin:12px 0;padding:12px 14px}
+.private-desk .order-stream{max-height:180px;margin:0 0 10px}
+.private-desk .order-stream>p{margin:0;font-size:13px}
+.private-desk .pair-link .row{justify-content:space-between}
+.private-desk select{max-width:100%}
+.private-desk small,.incoming small{letter-spacing:0}
+.inbox-tip{display:block;background:#d5f4e7;color:#075d4b;padding:10px 16px;border-radius:13px;margin-top:10px;font-weight:650}
+#incoming,#pair-start{scroll-margin-top:15px;min-width:0}
+.incoming{border-color:#84c5b6}.incoming select{max-width:100%}.incoming h3{margin:0}
+@media(max-width:460px){.private-desk .order-chat input{min-width:90px;width:100px}.private-desk .row{gap:6px}.private-desk button{font-size:13px}}
